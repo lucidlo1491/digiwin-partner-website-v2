@@ -55,13 +55,13 @@ export default function Header() {
                             <div key={item.name} className="relative">
                                 {item.children ? (
                                     <div
-                                        className="relative"
+                                        className="relative group"
                                         onMouseEnter={() => setProductsOpen(true)}
                                         onMouseLeave={() => setProductsOpen(false)}
                                     >
                                         <Link
                                             to={item.href}
-                                            className={`nav-link flex items-center gap-1 ${location.pathname.startsWith('/products') ? 'text-accent' : ''
+                                            className={`nav-link flex items-center gap-1 py-2 ${location.pathname.startsWith('/products') ? 'text-accent' : ''
                                                 }`}
                                         >
                                             {item.name}
@@ -71,16 +71,18 @@ export default function Header() {
                                         </Link>
 
                                         {productsOpen && (
-                                            <div className="absolute top-full left-0 mt-2 w-64 bg-white shadow-lg border border-gray-100 py-2">
-                                                {item.children.map((child) => (
-                                                    <Link
-                                                        key={child.name}
-                                                        to={child.href}
-                                                        className="block px-4 py-2 text-sm text-text-primary hover:bg-bg-light hover:text-accent transition-colors"
-                                                    >
-                                                        {child.name}
-                                                    </Link>
-                                                ))}
+                                            <div className="absolute top-full left-0 pt-2">
+                                                <div className="w-64 bg-white shadow-lg border border-gray-100 py-2">
+                                                    {item.children.map((child) => (
+                                                        <Link
+                                                            key={child.name}
+                                                            to={child.href}
+                                                            className="block px-4 py-2 text-sm text-text-primary hover:bg-bg-light hover:text-accent transition-colors"
+                                                        >
+                                                            {child.name}
+                                                        </Link>
+                                                    ))}
+                                                </div>
                                             </div>
                                         )}
                                     </div>
