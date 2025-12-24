@@ -15,7 +15,7 @@ import './index.css';
 
 function App() {
   return (
-    <Router>
+    <Router basename="/digiwin-partner-website-v2">
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-grow">
